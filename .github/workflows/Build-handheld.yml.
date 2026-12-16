@@ -1,0 +1,27 @@
+name: Build Handheld Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build vodka.exe (release)
+        shell: powershell
+        run: cargo build --release --locked --bin vodka
+
+      - name: Upload vodka.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vodka-skuza-handheld-win64
+          path: target/release/vodka.exe
+          if-no-files-found: error
