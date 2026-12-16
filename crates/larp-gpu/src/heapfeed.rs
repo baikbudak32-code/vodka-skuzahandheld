@@ -387,12 +387,7 @@ fn coalesce_gap() -> u64 {
 }
 
 fn coalesce_on() -> bool {
-    static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| {
-        !std::env::var("LARP_HEAP_COALESCE")
-            .ok()
-            .is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "off" | "false" | "no"))
-    })
+    true
 }
 
 /// Common interface for snapshotted small writes (`SmallWrite` in the single-lock
